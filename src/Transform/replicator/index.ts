@@ -8,7 +8,6 @@ const REMAINING_KEY = '__console_feed_remaining__'
 declare const global: typeof globalThis
 declare const __consoleFeedGlobal__: typeof globalThis
 
-// Avoid dynamic code generation on pages with a strict Content Security Policy.
 const GLOBAL = (function getGlobal() {
   if (typeof globalThis !== 'undefined') return globalThis
   if (typeof self !== 'undefined') return self
