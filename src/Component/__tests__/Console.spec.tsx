@@ -169,7 +169,7 @@ it('allows all types methods', () => {
         ]}
       />
     )
-  ).not.toThrowError()
+  ).not.toThrow()
 })
 
 it('displays limited arrays correctly', () => {
@@ -216,4 +216,14 @@ it('displays nested limited arrays correctly', () => {
   )
 
   expect(result.html()).toContain('<span>Array(99999)</span>')
+})
+
+it('renders DOM elements with the inspector', () => {
+  const element = document.createElement('section')
+  element.id = 'inspected-element'
+  const result = shallow(
+    <Console logs={[{ method: 'log', id: 'id', data: [element] }]} />
+  )
+
+  expect(result.html()).toContain('inspected-element')
 })
