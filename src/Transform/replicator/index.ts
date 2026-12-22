@@ -5,11 +5,15 @@ const KEY_REQUIRE_ESCAPING_RE = /^#*@(t|r)$/
 
 const REMAINING_KEY = '__console_feed_remaining__'
 
-const GLOBAL = (function getGlobal() {
-  // NOTE: see http://www.ecma-international.org/ecma-262/6.0/index.html#sec-performeval step 10
-  const savedEval = eval
+declare const global: typeof globalThis
 
-  return savedEval('this')
+// Avoid dynamic code generation on pages with a strict Content Security Policy.
+const GLOBAL = (function getGlobal() {
+  if (typeof globalThis !== 'undefined') return globalThis
+  if (typeof self !== 'undefined') return self
+  if (typeof window !== 'undefined') return window
+  if (typeof global !== 'undefined') return global
+  return {}
 })()
 
 const ARRAY_BUFFER_SUPPORTED = typeof ArrayBuffer === 'function'
