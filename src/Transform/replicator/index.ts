@@ -16,6 +16,7 @@ const GLOBAL = (function getGlobal() {
   if (typeof global !== 'undefined') return global
 
   // A free identifier invokes the inherited getter with the global object as receiver.
+  // https://mathiasbynens.be/notes/globalthis
   const key = '__consoleFeedGlobal__'
   if (key in Object.prototype || !Object.isExtensible(Object.prototype))
     return {}
