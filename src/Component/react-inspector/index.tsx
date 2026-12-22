@@ -1,8 +1,7 @@
 import { withTheme } from 'emotion-theming'
 import * as React from 'react'
 import {
-  DOMInspector,
-  Inspector,
+  Inspector as ReactInspector,
   ObjectLabel,
   ObjectName,
   ObjectValue,
@@ -17,6 +16,14 @@ interface Props {
   theme?: Context
   data: any
 }
+
+// v6 accepts theme objects and defaults table to false, but its types omit both.
+const Inspector = ReactInspector as React.FC<{
+  data: any
+  theme: Context['styles'] | string
+  table?: boolean
+  nodeRenderer?: (props: any) => React.ReactNode
+}>
 
 const REMAINING_KEY = '__console_feed_remaining__'
 
@@ -118,7 +125,7 @@ class CustomInspector extends React.PureComponent<Props, any> {
           </Table>
         ) : dom ? (
           <HTML>
-            <DOMInspector {...this.props} theme={styles} />
+            <Inspector {...this.props} theme={styles} />
           </HTML>
         ) : (
           <Inspector
@@ -161,7 +168,7 @@ class CustomInspector extends React.PureComponent<Props, any> {
     if (data instanceof HTMLElement)
       return (
         <HTML>
-          <DOMInspector data={data} theme={styles} />
+          <Inspector data={data} theme={styles} />
         </HTML>
       )
 
