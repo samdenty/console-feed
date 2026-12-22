@@ -1,22 +1,18 @@
 {
   "compilerOptions": {
     "outDir": "lib",
-    "module": "commonjs",
-    "target": "es3",
-    "ignoreDeprecations": "5.0",
+    "module": "NodeNext",
+    "target": "es5",
     "lib": ["es6", "dom", "ES2020.BigInt"],
     "inlineSourceMap": true,
     "skipDefaultLibCheck": true,
     "skipLibCheck": true,
     "jsx": "react",
-    "moduleResolution": "node",
-    "paths": {
-      "react-inspector": ["./node_modules/react-inspector/dist/index.d.cts"]
-    },
     "rootDir": ".",
     "forceConsistentCasingInFileNames": true,
     "types": ["jest"],
     "allowSyntheticDefaultImports": true,
-    "esModuleInterop": true
+    "esModuleInterop": true,
+    "isolatedModules": true
   }
 }

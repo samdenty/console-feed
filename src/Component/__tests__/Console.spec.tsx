@@ -169,7 +169,7 @@ it('allows all types methods', () => {
         ]}
       />
     )
-  ).not.toThrowError()
+  ).not.toThrow()
 })
 
 it('displays limited arrays correctly', () => {
