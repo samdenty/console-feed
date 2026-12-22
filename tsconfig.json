@@ -10,6 +10,9 @@
     "skipLibCheck": true,
     "jsx": "react",
     "moduleResolution": "node",
+    "paths": {
+      "react-inspector": ["./node_modules/react-inspector/dist/index.d.cts"]
+    },
     "rootDir": ".",
     "forceConsistentCasingInFileNames": true,
     "types": ["jest"],

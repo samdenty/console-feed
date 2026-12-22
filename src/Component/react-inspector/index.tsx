@@ -17,7 +17,7 @@ interface Props {
   data: any
 }
 
-// v6 accepts theme objects and defaults table to false, but its types omit both.
+// react-inspector accepts theme objects and defaults table to false, but its types omit both.
 const Inspector = ReactInspector as React.FC<{
   data: any
   theme: Context['styles'] | string

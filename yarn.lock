@@ -4240,10 +4240,10 @@ react-inline-center@1.0.1:
   resolved "https://registry.yarnpkg.com/react-inline-center/-/react-inline-center-1.0.1.tgz#66703d8489b6d4a90f5d5cae91a2b7b990eef6c6"
   integrity sha512-nMxG933OWuZET/CkvQTPBVEPNRI2zhfeeeiRqXKKzSdvIPHnHnDXZmh9KkRO2DDCjJFvZQ3KIe50lXaaxvnoNw==
 
-react-inspector@^6.0.2:
-  version "6.0.2"
-  resolved "https://registry.yarnpkg.com/react-inspector/-/react-inspector-6.0.2.tgz#aa3028803550cb6dbd7344816d5c80bf39d07e9d"
-  integrity sha512-x+b7LxhmHXjHoU/VrFAzw5iutsILRoYyDq97EDYdFpPLcvqtEzk4ZSZSQjnFPbr5T57tLXnHcqFYoN1pI6u8uQ==
+react-inspector@^9.0.0:
+  version "9.0.0"
+  resolved "https://registry.yarnpkg.com/react-inspector/-/react-inspector-9.0.0.tgz#9c942f5c4a5b9eec890a7f564d465340ae46c4b5"
+  integrity sha512-w/VJucSeHxlwRa2nfM2k7YhpT1r5EtlDOClSR+L7DyQP91QMdfFEDXDs9bPYN4kzP7umFtom7L0b2GGjph4Kow==
 
 react-is@^16.3.1, react-is@^16.7.0, react-is@^16.8.1:
   version "16.13.1"
