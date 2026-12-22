@@ -1,25 +1,44 @@
-it('restores errors and typed arrays without globalThis or eval', () => {
-  const descriptor = Object.getOwnPropertyDescriptor(window, 'globalThis')
-  const originalEval = window.eval
-  try {
-    delete window.globalThis
-    window.eval = () => {
-      throw new Error('eval is disabled')
+const vm = require('vm')
+const fs = require('fs')
+const ts = require('typescript')
+
+const source = fs.readFileSync(require.resolve('../index.ts'), 'utf8')
+const code = ts.transpile(source, { module: ts.ModuleKind.CommonJS })
+
+function loadReplicator(setup = '') {
+  const context = vm.createContext(
+    { exports: {} },
+    {
+      codeGeneration: { strings: false, wasm: false },
     }
+  )
+  vm.runInContext('delete this.globalThis;' + setup, context)
+  vm.runInContext(code, context)
+  return (expression) => vm.runInContext(expression, context)
+}
 
-    const Replicator = require('..').default
-    const replicator = new Replicator()
-    const encoded = replicator.encode([
-      new TypeError('test'),
-      new Uint8Array([42]),
-    ])
-    const [error, bytes] = replicator.decode(encoded)
+for (const alias of ['window', 'self', 'global', null]) {
+  const environment = alias ? 'with only ' + alias : 'without global aliases'
+  it('restores types without eval ' + environment, () => {
+    const run = loadReplicator(alias ? 'this.' + alias + ' = this' : '')
+    expect(run("'__consoleFeedGlobal__' in Object.prototype")).toBe(false)
+    run(`
+      const r = new exports.default()
+      const data = [new TypeError('test'), new Uint8Array([42])]
+      const result = r.decode(r.encode(data))
+    `)
+    expect(run('result[0] instanceof TypeError')).toBe(true)
+    expect(run('result[1] instanceof Uint8Array')).toBe(true)
+    expect(run('result[1][0]')).toBe(42)
+  })
+}
 
-    expect(error).toBeInstanceOf(TypeError)
-    expect(bytes).toBeInstanceOf(Uint8Array)
-    expect(bytes[0]).toBe(42)
-  } finally {
-    window.eval = originalEval
-    if (descriptor) Object.defineProperty(window, 'globalThis', descriptor)
-  }
+it('leaves existing prototype properties untouched', () => {
+  const run = loadReplicator('Object.prototype.__consoleFeedGlobal__ = 42')
+  expect(run('Object.prototype.__consoleFeedGlobal__')).toBe(42)
+})
+
+it('loads with a frozen prototype and no global aliases', () => {
+  const run = loadReplicator('Object.freeze(Object.prototype)')
+  expect(run('typeof exports.default')).toBe('function')
 })

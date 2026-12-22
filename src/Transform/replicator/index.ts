@@ -6,6 +6,7 @@ const KEY_REQUIRE_ESCAPING_RE = /^#*@(t|r)$/
 const REMAINING_KEY = '__console_feed_remaining__'
 
 declare const global: typeof globalThis
+declare const __consoleFeedGlobal__: typeof globalThis
 
 // Avoid dynamic code generation on pages with a strict Content Security Policy.
 const GLOBAL = (function getGlobal() {
@@ -13,7 +14,28 @@ const GLOBAL = (function getGlobal() {
   if (typeof self !== 'undefined') return self
   if (typeof window !== 'undefined') return window
   if (typeof global !== 'undefined') return global
-  return {}
+
+  // A free identifier invokes the inherited getter with the global object as receiver.
+  const key = '__consoleFeedGlobal__'
+  if (key in Object.prototype || !Object.isExtensible(Object.prototype))
+    return {}
+
+  try {
+    if (typeof __consoleFeedGlobal__ !== 'undefined') return {}
+    Object.defineProperty(Object.prototype, key, {
+      configurable: true,
+      get() {
+        return this
+      },
+    })
+    try {
+      return __consoleFeedGlobal__ || {}
+    } finally {
+      delete Object.prototype[key]
+    }
+  } catch {
+    return {}
+  }
 })()
 
 const ARRAY_BUFFER_SUPPORTED = typeof ArrayBuffer === 'function'
